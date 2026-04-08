@@ -36,6 +36,7 @@
 #include "main/main.h"
 
 #import <UIKit/UIKit.h>
+
 #include <cstdio>
 
 static OS_VisionOS *os = nullptr;
@@ -69,5 +70,6 @@ int apple_embedded_main(int argc, char **argv) {
 
 void apple_embedded_finish() {
 	Main::cleanup();
+	godot_cleanup_profiler();
 	delete os;
 }
